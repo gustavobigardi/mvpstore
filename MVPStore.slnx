@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MVPStore.Dominio/MVPStore.Dominio.csproj" />
+    <Project Path="src/MVPStore.McpServer/MVPStore.McpServer.csproj" />
+    <Project Path="src/MVPStore.Web/MVPStore.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MVPStore.Dominio.Tests/MVPStore.Dominio.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,103 @@
+@page "/pedidos/{Id:int}"
+@inject RepositorioPedidos Repositorio
+
+<PageTitle>Pedido @Id — MVPStore</PageTitle>
+
+<a class="voltar" href="/pedidos">&larr; Pedidos</a>
+
+@if (pedido is null)
+{
+    <h1>Pedido @Id não encontrado</h1>
+}
+else
+{
+    <h1>Pedido @pedido.Id</h1>
+    <p class="legenda">
+        @pedido.Cliente.Nome
+        <span class="selo @SeloDoTier(pedido.Cliente.Tier)">@pedido.Cliente.Tier</span>
+        @if (pedido.PrimeiraCompraDoMes)
+        {
+            <span>&nbsp;·&nbsp;primeira compra do mês</span>
+        }
+    </p>
+
+    <div class="cartoes">
+        <div class="cartao">
+            <div class="rotulo">Subtotal</div>
+            <div class="valor">@Moeda(pedido.Subtotal)</div>
+        </div>
+        <div class="cartao destaque">
+            <div class="rotulo">Desconto aplicado</div>
+            <div class="valor">@CalculadoraDesconto.FormatarParaExibicao(pedido.PercentualDesconto)</div>
+        </div>
+        <div class="cartao">
+            <div class="rotulo">Valor do desconto</div>
+            <div class="valor">@Moeda(pedido.ValorDesconto)</div>
+        </div>
+        <div class="cartao">
+            <div class="rotulo">Total</div>
+            <div class="valor">@Moeda(pedido.Total)</div>
+        </div>
+    </div>
+
+    @if (pedido.ContemPerecivel)
+    {
+        <div class="aviso">
+            Este pedido contém item <strong>perecível</strong>.
+            Pela política v2026.2, o desconto é <strong>travado em
+            @CalculadoraDesconto.FormatarParaExibicao(CalculadoraDesconto.TetoPerecivel)</strong>
+            e não acumula com os demais bônus.
+        </div>
+    }
+
+    <h2>Itens</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th class="numero">Qtd.</th>
+                <th class="numero">Unitário</th>
+                <th class="numero">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in pedido.Itens)
+            {
+                <tr>
+                    <td>@item.Descricao</td>
+                    <td>
+                        @item.Categoria
+                        @if (item.EhPerecivel)
+                        {
+                            <span class="selo selo-perecivel">trava em 4%</span>
+                        }
+                    </td>
+                    <td class="numero">@item.Quantidade</td>
+                    <td class="numero">@Moeda(item.ValorUnitario)</td>
+                    <td class="numero">@Moeda(item.Total)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private Pedido? pedido;
+
+    protected override void OnParametersSet() => pedido = Repositorio.PorId(Id);
+
+    private static string Moeda(decimal valor) => valor.ToString("C", PtBr);
+
+    private static string SeloDoTier(Tier tier) => tier switch
+    {
+        Tier.Ouro => "selo-ouro",
+        Tier.Prata => "selo-prata",
+        _ => "selo-bronze"
+    };
+}

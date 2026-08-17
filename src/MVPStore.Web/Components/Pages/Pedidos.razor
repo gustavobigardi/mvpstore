@@ -1,0 +1,59 @@
+@page "/pedidos"
+@inject RepositorioPedidos Repositorio
+
+<PageTitle>Pedidos — MVPStore</PageTitle>
+
+<h1>Pedidos</h1>
+<p class="legenda">
+    Desconto calculado pela política interna
+    <strong>MVPStore v2026.2</strong> (DIR-2026-014).
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Tier</th>
+            <th class="numero">Itens</th>
+            <th class="numero">Subtotal</th>
+            <th class="numero">Desconto</th>
+            <th class="numero">Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pedido in Repositorio.Todos())
+        {
+            <tr>
+                <td><a href="/pedidos/@pedido.Id">@pedido.Id</a></td>
+                <td>
+                    @pedido.Cliente.Nome
+                    @if (pedido.ContemPerecivel)
+                    {
+                        <span class="selo selo-perecivel">perecível</span>
+                    }
+                </td>
+                <td><span class="selo @SeloDoTier(pedido.Cliente.Tier)">@pedido.Cliente.Tier</span></td>
+                <td class="numero">@pedido.QuantidadeDeItens</td>
+                <td class="numero">@Moeda(pedido.Subtotal)</td>
+                <td class="desconto @(pedido.ContemPerecivel ? "travado" : "")">
+                    @CalculadoraDesconto.FormatarParaExibicao(pedido.PercentualDesconto)
+                </td>
+                <td class="numero">@Moeda(pedido.Total)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
+
+    private static string Moeda(decimal valor) => valor.ToString("C", PtBr);
+
+    private static string SeloDoTier(Tier tier) => tier switch
+    {
+        Tier.Ouro => "selo-ouro",
+        Tier.Prata => "selo-prata",
+        _ => "selo-bronze"
+    };
+}

@@ -1,0 +1,259 @@
+/* MVPStore — tema claro, alto contraste, fontes grandes.
+   Calibrado para projetor de auditório: legível a 3 metros. */
+
+:root {
+    --tinta: #16181d;
+    --tinta-suave: #5c6472;
+    --fundo: #f7f8fa;
+    --superficie: #ffffff;
+    --borda: #dfe3ea;
+    --marca: #512bd4; /* roxo .NET */
+    --marca-clara: #ede9fb;
+    --ouro: #b8860b;
+    --ouro-fundo: #fdf5e0;
+    --prata: #5c6472;
+    --prata-fundo: #eef0f4;
+    --bronze: #8a5a2b;
+    --bronze-fundo: #f8efe6;
+    --alerta: #c02a2a;
+    --alerta-fundo: #fdeaea;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 18px;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    background: var(--fundo);
+    color: var(--tinta);
+    line-height: 1.5;
+}
+
+.topo {
+    background: var(--marca);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.topo a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+}
+
+.topo .subtitulo {
+    opacity: 0.85;
+    font-size: 0.95rem;
+}
+
+.conteudo {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+h1 {
+    font-size: 2.1rem;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin: 2rem 0 0.75rem;
+}
+
+.legenda {
+    color: var(--tinta-suave);
+    margin: 0 0 1.75rem;
+    font-size: 1rem;
+}
+
+/* ---------- tabela ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tinta-suave);
+    padding: 0.85rem 1rem;
+    border-bottom: 2px solid var(--borda);
+    background: #fbfcfd;
+}
+
+td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--borda);
+    font-size: 1.05rem;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #fafbfe;
+}
+
+.numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- destaque do desconto ---------- */
+
+.desconto {
+    text-align: right;
+    font-weight: 700;
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--marca);
+}
+
+.desconto.travado {
+    color: var(--alerta);
+}
+
+/* ---------- selos ---------- */
+
+.selo {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.selo-ouro   { background: var(--ouro-fundo);   color: var(--ouro); }
+.selo-prata  { background: var(--prata-fundo);  color: var(--prata); }
+.selo-bronze { background: var(--bronze-fundo); color: var(--bronze); }
+
+.selo-perecivel {
+    background: var(--alerta-fundo);
+    color: var(--alerta);
+    margin-left: 0.5rem;
+}
+
+/* ---------- detalhe ---------- */
+
+.voltar {
+    display: inline-block;
+    color: var(--marca);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.voltar:hover { text-decoration: underline; }
+
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.cartao {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+}
+
+.cartao .rotulo {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tinta-suave);
+    margin-bottom: 0.35rem;
+}
+
+.cartao .valor {
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+.cartao.destaque {
+    background: var(--marca-clara);
+    border-color: #cdbff5;
+}
+
+.cartao.destaque .valor { color: var(--marca); }
+
+.aviso {
+    background: var(--alerta-fundo);
+    border-left: 4px solid var(--alerta);
+    color: #7a1c1c;
+    padding: 0.9rem 1.1rem;
+    border-radius: 6px;
+    margin: 1.25rem 0;
+    font-size: 1rem;
+}
+
+.aviso strong { color: var(--alerta); }
+
+/* ---------- controles ---------- */
+
+.controles {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+input[type="search"] {
+    flex: 1;
+    max-width: 380px;
+    padding: 0.65rem 0.9rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--superficie);
+}
+
+input[type="search"]:focus {
+    outline: 2px solid var(--marca);
+    outline-offset: 1px;
+}
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffe3e3;
+    padding: 0.8rem 1.25rem;
+    box-shadow: 0 -1px 4px rgba(0, 0, 0, .1);
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    float: right;
+}
