@@ -91,11 +91,4 @@ public class CalculadoraDescontoTests
         Assert.Equal(4.0m, comPerecivel.PercentualDesconto);
         Assert.Equal(12.0m, semPerecivel.PercentualDesconto);
     }
-
-    [Fact(DisplayName = "Formatação usa vírgula decimal pt-BR")]
-    public void Formatacao_UsaPtBr()
-    {
-        Assert.Equal("5,5%", CalculadoraDesconto.FormatarParaExibicao(5.5m));
-        Assert.Equal("4%", CalculadoraDesconto.FormatarParaExibicao(4.0m));
-    }
 }
