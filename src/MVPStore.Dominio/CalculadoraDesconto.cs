@@ -61,6 +61,5 @@ public static class CalculadoraDesconto
     }
 
     /// <summary>Formata o desconto para exibição, ex.: 5,5%.</summary>
-    public static string FormatarParaExibicao(decimal desconto) =>
-        desconto.ToString("0.#", CultureInfo.GetCultureInfo("pt-BR")) + "%";
+    public static string FormatarParaExibicao(decimal desconto)
 }
