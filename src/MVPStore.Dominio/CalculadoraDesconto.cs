@@ -60,6 +60,9 @@ public static class CalculadoraDesconto
         return Math.Floor(desconto * 2m) / 2m;
     }
 
-    /// <summary>Formata o desconto para exibição, ex.: 5,5%.</summary>
+    /// <summary>Formata o desconto para exibição, ex.: 5,5%. Usa cultura pt-BR.</summary>
     public static string FormatarParaExibicao(decimal desconto)
+    {
+
+    }
 }
