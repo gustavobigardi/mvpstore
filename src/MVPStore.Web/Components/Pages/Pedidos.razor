@@ -88,9 +88,9 @@
 
     private string IconeOrdenacao() => OrdemCrescente switch
     {
-        true  => "▲",
-        false => "▼",
-        _     => ""
+        true  => "🔼",
+        false => "🔽",
+        _     => "↕️"
     };
 
     private static string Moeda(decimal valor) => valor.ToString("C", PtBr);
