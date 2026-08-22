@@ -1,4 +1,5 @@
 @page "/pedidos"
+@rendermode InteractiveServer
 @inject RepositorioPedidos Repositorio
 
 <PageTitle>Pedidos — MVPStore</PageTitle>
@@ -9,6 +10,10 @@
     <strong>MVPStore v2026.2</strong> (DIR-2026-014).
 </p>
 
+<div class="controles">
+    <input type="search" placeholder="Buscar por cliente…" @bind="BuscaCliente" @bind:event="oninput" />
+</div>
+
 <table>
     <thead>
         <tr>
@@ -16,13 +21,15 @@
             <th>Cliente</th>
             <th>Tier</th>
             <th class="numero">Itens</th>
-            <th class="numero">Subtotal</th>
+            <th class="numero" style="cursor:pointer" @onclick="AlternarOrdenacaoSubtotal">
+                Subtotal @IconeOrdenacao()
+            </th>
             <th class="numero">Desconto</th>
             <th class="numero">Total</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var pedido in Repositorio.Todos())
+        @foreach (var pedido in PedidosFiltradosOrdenados())
         {
             <tr>
                 <td><a href="/pedidos/@pedido.Id">@pedido.Id</a></td>
@@ -47,6 +54,44 @@
 
 @code {
     private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
+
+    private string BuscaCliente { get; set; } = string.Empty;
+    private bool? OrdemCrescente { get; set; } = null; // null = sem ordenação
+
+    private IEnumerable<Pedido> PedidosFiltradosOrdenados()
+    {
+        var lista = Repositorio.Todos().AsEnumerable();
+
+        if (!string.IsNullOrWhiteSpace(BuscaCliente))
+            lista = lista.Where(p =>
+                p.Cliente.Nome.Contains(BuscaCliente, StringComparison.OrdinalIgnoreCase));
+
+        lista = OrdemCrescente switch
+        {
+            true  => lista.OrderBy(p => p.Subtotal),
+            false => lista.OrderByDescending(p => p.Subtotal),
+            _     => lista
+        };
+
+        return lista;
+    }
+
+    private void AlternarOrdenacaoSubtotal()
+    {
+        OrdemCrescente = OrdemCrescente switch
+        {
+            null  => true,
+            true  => false,
+            false => null
+        };
+    }
+
+    private string IconeOrdenacao() => OrdemCrescente switch
+    {
+        true  => "▲",
+        false => "▼",
+        _     => ""
+    };
 
     private static string Moeda(decimal valor) => valor.ToString("C", PtBr);
 
